@@ -72,6 +72,7 @@
 #include "dust.h"
 #include "beacon.h"
 #include "debris.h"
+#include "fog.h"
 
 /* Stage volume.
  *
@@ -154,6 +155,9 @@ void scene_void_init(void) {
         beacon_init(0xBEAC04u, PIONEER_X, PIONEER_Y, PIONEER_Z);
         /* Debris field — fixed seed; density gradient peaks at the Pioneer. */
         debris_init(0xD3B215u, PIONEER_X, PIONEER_Y, PIONEER_Z);
+        /* Patchy nebula fog — scattered haze banks plus a dense one cloaking
+         * the Pioneer until you push inside it. */
+        fog_init(0xF0901Du, PIONEER_X, PIONEER_Y, PIONEER_Z);
 
         pioneerMat = malloc_uncached(sizeof(T3DMat4FP) * 3);
         float scale[3] = {PIONEER_SCALE, PIONEER_SCALE, PIONEER_SCALE};
@@ -261,6 +265,10 @@ void scene_void_draw(void) {
     t3d_screen_clear_depth();
 
     if (!dead) {
+        /* Sample the patchy fog at the camera position once; the value drives
+         * both the backdrop tint and the 3D distance fog below. */
+        fog_update(flight.posX, flight.posY, flight.posZ);
+
         /* Far backdrop — three 2D layers locked to the same view-angle scroll
          * (skyproj.h), composited bottom-up so they move as one sky:
          *   carpet (stars) → nebula (additive color glow) → galaxy (points).
@@ -270,8 +278,16 @@ void scene_void_draw(void) {
         starcarpet_draw(flight.yaw, flight.pitch);
         nebula_draw(flight.yaw, flight.pitch);
         galaxy_draw(flight.yaw, flight.pitch);
+
+        /* Dim the whole backdrop by the local fog density (screen-space — RDP
+         * distance fog can't reach the carpet). Drawn last of the 2D layers. */
+        fog_draw_overlay();
+
         rdpq_set_mode_standard();
         rdpq_mode_combiner(RDPQ_COMBINER_SHADE);
+
+        /* Arm distance fog for the solid world geometry (ghosts → beacon). */
+        fog_begin_3d();
 
         /* Ghosts — flicker lighting, culled by Z proximity to player */
         t3d_state_set_drawflags(T3D_FLAG_SHADED | T3D_FLAG_DEPTH | T3D_FLAG_CULL_BACK);
@@ -297,6 +313,9 @@ void scene_void_draw(void) {
 
         /* Layer 5 — the Pioneer's expanding beacon ring(s). */
         beacon_draw();
+
+        /* End distance fog: the near dust layer and the cockpit stay crisp. */
+        fog_end_3d();
 
         /* Layer 4 — cosmic dust, the nearest 3D layer (drawn over the scene,
          * under the cockpit). */
