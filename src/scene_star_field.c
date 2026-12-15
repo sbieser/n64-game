@@ -100,7 +100,7 @@ void scene_star_field_init(void) {
             t3d_mat4fp_from_srt_euler(&modelMat[i], one, zero, zero);
 
         viewport = t3d_viewport_create();
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(65.0f), 2.0f, 3500.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(65.0f), 2.0f, 7000.0f);
 
         initialized = true;
     }

@@ -392,3 +392,29 @@ The two are complementary: the soft washes are ambient *mood/color*; galaxies ar
 distinct, structured *landmarks*. Both sit far away in fixed directions, so both
 are angle-driven backdrops (never parallax with position) — the same
 infinitely-far trick as the star carpet.
+
+---
+
+## Moving to the Shared SDK (2026-12-15)
+
+The SDK used to be the one Pyrite64's installer left in `/pyrite64-sdk`. It is
+now built from source in `C:\dev\n64\sdk` and shared by all the games; its
+`README.md` says how to update it. Two things broke *without a compile error*,
+and both are worth remembering the next time the SDK moves:
+
+**Distances meant about double.** tiny3d's projection far plane and fog range
+used to reach roughly twice the number they were given. That bug is fixed
+(tiny3d `breakingChanges.md`, 2026-09-28), so every far plane here was doubled
+to keep the picture the same: the Void's `8000` is now `16000`, and it really
+is 16000. Any `t3d_fog_set_range` call needs the same doubling, and must now
+come *after* `t3d_viewport_attach`.
+
+**Converted assets carry a format version.** `filesystem/signal.wav64` was
+converted by the old `audioconv64`, and the new library refuses it: the Void
+stopped with `unsupported version 06`. Make did not rebuild it, because
+`signal.wav` had not changed. After an SDK change, delete converted audio and
+let make do it again. (The `.t3dm` models use the same version in both SDKs.)
+
+Near things also behave differently: geometry used to be cut off at the near
+plane, and is now cut at the camera's eye, so an obstacle can come closer
+before it disappears.

@@ -148,7 +148,7 @@ void scene_colossus_init(void) {
         workVerts = malloc_uncached(sizeof(T3DVertPacked) * 6);
         modelMat  = malloc_uncached(sizeof(T3DMat4FP));
         viewport  = t3d_viewport_create();
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 5.0f, 250.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 5.0f, 500.0f);
         lightDir = (T3DVec3){{-0.5f, 1.0f, -0.8f}};
         t3d_vec3_norm(&lightDir);
         initialized = true;
