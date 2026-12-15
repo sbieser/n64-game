@@ -222,11 +222,11 @@ gltf_to_t3d patched.glb output.t3dm --base-scale=1
 
 | Repo | Path |
 |---|---|
-| libdragon source | `C:\repos\libdragon` |
-| tiny3d source + 25 examples | `C:\repos\tiny3d` |
+| libdragon source (now Reality Dev Kit), the version we build with | `C:\dev\n64\sdk\src\realitydevkit` |
+| tiny3d source + examples, the version we build with | `C:\dev\n64\sdk\src\tiny3d` |
 | pyrite64 (reference only) | `C:\repos\pyrite64` |
 
-The tiny3d examples at `C:\repos\tiny3d\examples\` are the best reference for API usage. Start with `00_quad\main.c` for manual geometry, `01_model\main.c` for model loading.
+The tiny3d examples at `C:\dev\n64\sdk\src\tiny3d\examples\` are the best reference for API usage. Start with `00_quad\main.c` for manual geometry, `01_model\main.c` for model loading.
 
 ## External Reference
 
