@@ -17,8 +17,12 @@ Builds run inside **MSYS2 bash** (`C:\msys64\usr\bin\bash.exe`). The SDK is shar
 cd /c/dev/n64/test
 make          # build game.z64
 make run      # build and launch in Ares
+make cart     # build, put it on the SummerCart and restart the console into it
 make clean    # clean build artifacts
 ```
+
+A ROM to give away is `make clean`, then `make REMOTE=0`: it leaves out the listener
+that lets the PC restart the console (`C:\dev\n64\sdk\kit\remote.h`).
 
 Claude invokes the build via PowerShell like this:
 ```powershell

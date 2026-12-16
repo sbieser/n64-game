@@ -25,11 +25,17 @@
 
 #include <libdragon.h>
 #include <t3d/t3d.h>
+#ifdef KIT_REMOTE
+#include "remote.h"
+#endif
 #include "scene.h"
 
 int main(void) {
     debug_init_isviewer();
     debug_init_usblog();
+#ifdef KIT_REMOTE
+    remote_init();      /* the PC can restart the console into a new build (make REMOTE=0 leaves it out) */
+#endif
 
     dfs_init(DFS_DEFAULT_LOCATION);
     display_init(RESOLUTION_320x240, DEPTH_16_BPP, 3, GAMMA_NONE, FILTERS_RESAMPLE);
