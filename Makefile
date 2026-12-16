@@ -5,10 +5,12 @@ ROM_NAME   = game
 N64_ROM_TITLE  = "N64 Learn"
 N64_MKDFS_ROOT = filesystem
 
-# The pyrite64-sdk lives at /pyrite64-sdk inside MSYS2 (= C:\msys64\pyrite64-sdk on Windows).
+# The SDK is shared by all the games: C:\dev\n64\sdk, whose README.md says how it
+# is built and updated. The dated folder is this game's pin: a newer SDK changes
+# nothing here until this line does. Run `make clean` after changing it.
 # n64.mk defines all compiler flags, tool paths, and the .c -> .o -> .elf -> .z64 pattern rules.
 # t3d.mk prepends -lt3d to the linker flags and sets T3D_GLTF_TO_3D.
-export N64_INST = /pyrite64-sdk
+export N64_INST = /c/dev/n64/sdk/2026-12-15
 include $(N64_INST)/include/n64.mk
 include $(N64_INST)/include/t3d.mk
 

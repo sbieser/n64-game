@@ -161,7 +161,7 @@ void scene_ghost_init(void) {
         cursorMat = malloc_uncached(sizeof(T3DMat4FP));
         ghostMats = malloc_uncached(sizeof(T3DMat4FP) * MAX_GHOSTS);
         viewport  = t3d_viewport_create();
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 1.0f, 120.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 1.0f, 240.0f);
         lightDir  = (T3DVec3){{1.0f, 1.0f, -0.5f}};
         t3d_vec3_norm(&lightDir);
         eeprom_ok  = eeprom_present() != EEPROM_NONE;

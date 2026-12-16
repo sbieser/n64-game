@@ -10,7 +10,7 @@ Scott does not write code. Claude writes everything. Scott directs. Always expla
 
 ## Build
 
-Builds run inside **MSYS2 bash** (`C:\msys64\usr\bin\bash.exe`). The SDK lives at `/pyrite64-sdk` inside MSYS2 (= `C:\msys64\pyrite64-sdk` on Windows).
+Builds run inside **MSYS2 bash** (`C:\msys64\usr\bin\bash.exe`). The SDK is shared by all the games and lives in `C:\dev\n64\sdk` (its `README.md` says how it is built and updated). The Makefile's `N64_INST` line names the dated build this game uses; run `make clean` after changing it.
 
 ```bash
 # From MSYS2 bash, in the project directory
@@ -33,17 +33,17 @@ Claude invokes the build via PowerShell like this:
 
 | Path (MSYS2) | Contents |
 |---|---|
-| `/pyrite64-sdk/bin/` | Tools: `make`, `mips64-elf-gcc`, `gltf_to_t3d`, `mkdfs`, `n64tool`, `mksprite`, `audioconv64` |
-| `/pyrite64-sdk/mips64-elf/lib/` | `libdragon.a`, `libdragonsys.a`, `libt3d.a` |
-| `/pyrite64-sdk/mips64-elf/include/` | `libdragon.h` and all libdragon headers |
-| `/pyrite64-sdk/mips64-elf/include/t3d/` | tiny3d headers: `t3d.h`, `t3dmath.h`, `t3dmodel.h`, `t3dskeleton.h`, `t3danim.h`, `tpx.h` |
-| `/pyrite64-sdk/include/n64.mk` | Core build system include |
-| `/pyrite64-sdk/include/t3d.mk` | Prepends `-lt3d` to linker flags, defines `T3D_GLTF_TO_3D` |
+| `/c/dev/n64/sdk/2026-12-15/bin/` | Tools: `make`, `mips64-elf-gcc`, `gltf_to_t3d`, `mkdfs`, `n64tool`, `mksprite`, `audioconv64` |
+| `/c/dev/n64/sdk/2026-12-15/mips64-elf/lib/` | `libdragon.a`, `libdragonsys.a`, `libt3d.a` |
+| `/c/dev/n64/sdk/2026-12-15/mips64-elf/include/` | `libdragon.h` and all libdragon headers |
+| `/c/dev/n64/sdk/2026-12-15/mips64-elf/include/t3d/` | tiny3d headers: `t3d.h`, `t3dmath.h`, `t3dmodel.h`, `t3dskeleton.h`, `t3danim.h`, `tpx.h` |
+| `/c/dev/n64/sdk/2026-12-15/include/n64.mk` | Core build system include |
+| `/c/dev/n64/sdk/2026-12-15/include/t3d.mk` | Prepends `-lt3d` to linker flags, defines `T3D_GLTF_TO_3D` |
 
 ## Makefile Pattern
 
 ```makefile
-export N64_INST = /pyrite64-sdk
+export N64_INST = /c/dev/n64/sdk/2026-12-15
 include $(N64_INST)/include/n64.mk
 include $(N64_INST)/include/t3d.mk
 ```
@@ -226,11 +226,11 @@ gltf_to_t3d patched.glb output.t3dm --base-scale=1
 
 | Repo | Path |
 |---|---|
-| libdragon source | `C:\repos\libdragon` |
-| tiny3d source + 25 examples | `C:\repos\tiny3d` |
+| libdragon source (now Reality Dev Kit), the version we build with | `C:\dev\n64\sdk\src\realitydevkit` |
+| tiny3d source + examples, the version we build with | `C:\dev\n64\sdk\src\tiny3d` |
 | pyrite64 (reference only) | `C:\repos\pyrite64` |
 
-The tiny3d examples at `C:\repos\tiny3d\examples\` are the best reference for API usage. Start with `00_quad\main.c` for manual geometry, `01_model\main.c` for model loading.
+The tiny3d examples at `C:\dev\n64\sdk\src\tiny3d\examples\` are the best reference for API usage. Start with `00_quad\main.c` for manual geometry, `01_model\main.c` for model loading.
 
 ## External Reference
 

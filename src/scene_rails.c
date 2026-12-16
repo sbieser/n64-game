@@ -23,9 +23,11 @@
  * VIEWPORT AND PROJECTION
  * ────────────────────────
  * t3d_viewport_set_projection sets the field of view (70°), near clip (10),
- * and far clip (200). Objects closer than 10 units or farther than 200 are
- * not drawn. The near plane must not be too small or Z-fighting occurs.
- * The far plane limits overdraw — obstacles beyond 200 units are simply
+ * and far clip (400). Objects farther than 400 are not drawn. (Until the
+ * shared SDK of 2026-12-15 this said 200, and tiny3d drew to about twice what
+ * it was told; now it means what it says.) The near plane must not be too
+ * small or Z-fighting occurs.
+ * The far plane limits overdraw — obstacles beyond 400 units are simply
  * not visible, which is fine because they'd be tiny specks anyway.
  *
  * LIGHTING
@@ -125,7 +127,7 @@ void scene_rails_init(void) {
         player_init();
         ghost_init();
         viewport   = t3d_viewport_create();
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 10.0f, 200.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 10.0f, 400.0f);
         lightDir   = (T3DVec3){{1.0f, 1.0f, -0.5f}};
         t3d_vec3_norm(&lightDir);
         initialized = true;

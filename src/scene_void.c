@@ -169,7 +169,7 @@ void scene_void_init(void) {
          * visible), and the only 3D objects — Pioneer, ghosts, dust, beacon —
          * only matter when the player is near them. A shorter far plane also
          * keeps the 16-bit depth buffer precise where it counts: up close. */
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(65.0f), 2.0f, 8000.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(65.0f), 2.0f, 16000.0f);
 
         initialized = true;
     }
