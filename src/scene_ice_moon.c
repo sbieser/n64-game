@@ -89,7 +89,7 @@ void scene_ice_moon_init(void) {
         /* Far clip 1000: terrain chunks draw to 800 units, gas giant to 3000
          * but the gas giant billboard is only visible in zone 0 (first 1200 units).
          * 1000 captures all active geometry without wasting fill rate on sky. */
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(65.0f), 5.0f, 1000.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(65.0f), 5.0f, 2000.0f);
 
         initialized = true;
     }

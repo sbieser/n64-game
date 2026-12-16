@@ -75,7 +75,7 @@ void scene_stargate_init(void) {
         t3d_mat4fp_from_srt_euler(identMat,
             (float[3]){1,1,1}, (float[3]){0,0,0}, (float[3]){0,0,0});
         viewport = t3d_viewport_create();
-        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 5.0f, 300.0f);
+        t3d_viewport_set_projection(&viewport, T3D_DEG_TO_RAD(70.0f), 5.0f, 600.0f);
         initialized = true;
     }
     /* Evenly spread frames from near to far so no bunching on first frame */

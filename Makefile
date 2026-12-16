@@ -5,10 +5,12 @@ ROM_NAME   = game
 N64_ROM_TITLE  = "N64 Learn"
 N64_MKDFS_ROOT = filesystem
 
-# The pyrite64-sdk lives at /pyrite64-sdk inside MSYS2 (= C:\msys64\pyrite64-sdk on Windows).
+# The SDK is shared by all the games: C:\dev\n64\sdk, whose README.md says how it
+# is built and updated. The dated folder is this game's pin: a newer SDK changes
+# nothing here until this line does. Run `make clean` after changing it.
 # n64.mk defines all compiler flags, tool paths, and the .c -> .o -> .elf -> .z64 pattern rules.
 # t3d.mk prepends -lt3d to the linker flags and sets T3D_GLTF_TO_3D.
-export N64_INST = /pyrite64-sdk
+export N64_INST = /c/dev/n64/sdk/2026-12-15
 include $(N64_INST)/include/n64.mk
 include $(N64_INST)/include/t3d.mk
 
@@ -21,6 +23,16 @@ SRCS = $(wildcard $(SOURCE_DIR)/*.c)
 OBJS = $(SRCS:$(SOURCE_DIR)/%.c=$(BUILD_DIR)/%.o)
 
 all: $(ROM_NAME).z64
+
+# The PC can restart the console into a new build over the SummerCart's USB,
+# with nobody at the reset button (the shared SDK's kit/remote.h says how).
+# On in every build but one you give away: make clean, then make REMOTE=0.
+# -include: without the shared SDK folder the game builds the same, less this.
+REMOTE ?= 1
+KIT    ?= /c/dev/n64/sdk/kit
+ifeq ($(REMOTE),1)
+-include $(KIT)/remote.mk
+endif
 
 # Add our object files to the linker step (n64.mk provides the recipe).
 $(BUILD_DIR)/$(ROM_NAME).elf: $(OBJS)
@@ -45,10 +57,17 @@ ARES = /c/ares-v147/ares.exe
 run: $(ROM_NAME).z64
 	$(ARES) --system "Nintendo 64" "$(shell cygpath -w $(CURDIR)/$(ROM_NAME).z64)" &
 
+# Build, put it on the cart over USB, and restart the console into it. If the
+# game running there can't answer, the uploader says "no response": the new
+# build is on the cart, so press reset once.
+SC64 = /c/dev/n64/sc64deployer.exe
+cart: $(ROM_NAME).z64
+	$(SC64) upload --reboot "$(shell cygpath -w $(CURDIR)/$(ROM_NAME).z64)" --save-type eeprom4k
+
 clean:
 	rm -rf $(BUILD_DIR) $(ROM_NAME).z64
 
-.PHONY: all clean run
+.PHONY: all clean run cart
 
 # Stage geometry spans thousands of world units. Default --base-scale=64 would
 # multiply coordinates by 64 before int16 conversion, causing overflow
