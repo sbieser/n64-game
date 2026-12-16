@@ -12,9 +12,9 @@
 #define BASE_DENSITY   0.10f   /* thin haze everywhere — always some depth cue   */
 #define D_MAX          0.92f   /* never fully opaque; the void is never a wall   */
 
-#define FAR_CLEAR    8000.0f   /* fog far range at zero density (≈ the far clip) */
-#define FAR_DENSE    1600.0f   /* fog far range at full density (vanish close)   */
-#define NEAR_RANGE    300.0f   /* fog start; geometry nearer than this stays clear */
+#define FAR_CLEAR   16000.0f   /* fog far range at zero density (≈ the far clip) */
+#define FAR_DENSE    3200.0f   /* fog far range at full density (vanish close)   */
+#define NEAR_RANGE    600.0f   /* fog start; geometry nearer than this stays clear */
 #define OVERLAY_MAX    0.70f   /* max 2D backdrop tint alpha in the thickest fog */
 
 /* The Pioneer bank: large and dense, with a linear falloff that keeps it thick
